@@ -1,0 +1,91 @@
+<div class="login-page">
+  <div class="login-glow"></div>
+
+  <div class="login-grid">
+    <div class="login-brand">
+      <div>
+        <div class="brand-logo">
+          <div class="brand-icon"><i class="fas fa-bolt"></i></div>
+          <div>
+            <div class="brand-name">UBCMS</div>
+            <div class="brand-tagline">Create your customer account</div>
+          </div>
+        </div>
+
+        <ul class="brand-features">
+          <li><i class="fas fa-user-check"></i> Self-service account access</li>
+          <li><i class="fas fa-file-invoice"></i> View complete billing history</li>
+          <li><i class="fas fa-credit-card"></i> Pay bills online securely</li>
+          <li><i class="fas fa-bell"></i> Manage delivery preferences</li>
+        </ul>
+      </div>
+      <div class="brand-footer">Final Year Project · 2025–26</div>
+    </div>
+
+    <div class="login-form-panel">
+      <h2>Create Account</h2>
+      <p>Sign up as a customer to access the self-service portal</p>
+
+      <form [formGroup]="form" (ngSubmit)="onSubmit()">
+        <div class="form-group">
+          <label>Full Name</label>
+          <input formControlName="name" type="text" class="form-control"
+                 [class.is-invalid]="nameCtrl.invalid && nameCtrl.touched"
+                 placeholder="Your full name" />
+          <div class="form-error" *ngIf="nameCtrl.invalid && nameCtrl.touched">
+            Name must be at least 2 characters.
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Email Address</label>
+          <input formControlName="email" type="email" class="form-control"
+                 [class.is-invalid]="emailCtrl.invalid && emailCtrl.touched"
+                 placeholder="you@ubcms.com" />
+          <div class="form-error" *ngIf="emailCtrl.invalid && emailCtrl.touched">
+            Please enter a valid email.
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Password</label>
+          <input formControlName="password" type="password" class="form-control"
+                 [class.is-invalid]="passwordCtrl.invalid && passwordCtrl.touched"
+                 placeholder="At least 6 characters" />
+          <div class="form-error" *ngIf="passwordCtrl.invalid && passwordCtrl.touched">
+            Password must be at least 6 characters.
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Confirm Password</label>
+          <input formControlName="confirmPassword" type="password" class="form-control"
+                 [class.is-invalid]="confirmPasswordCtrl.invalid && confirmPasswordCtrl.touched"
+                 placeholder="Re-enter your password" />
+          <div class="form-error" *ngIf="confirmPasswordCtrl.invalid && confirmPasswordCtrl.touched">
+            Confirm password is required.
+          </div>
+        </div>
+
+        <div class="login-error" *ngIf="error">
+          <i class="fas fa-exclamation-circle"></i> {{ error }}
+        </div>
+
+        <div class="demo-hint" *ngIf="success" style="color:#19c37d;border-color:rgba(25,195,125,0.35);background:rgba(25,195,125,0.08)">
+          <i class="fas fa-check-circle"></i> {{ success }}
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-full" [disabled]="loading">
+          <div class="spinner" *ngIf="loading"></div>
+          <i class="fas fa-user-plus" *ngIf="!loading"></i>
+          {{ loading ? 'Creating account...' : 'Sign Up' }}
+        </button>
+      </form>
+
+      <div class="auth-switch">
+        Already have an account?
+        <button type="button" class="link-btn" (click)="goToLogin()">Sign In</button>
+      </div>
+    </div>
+  </div>
+</div>
